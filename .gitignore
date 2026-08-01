@@ -1,0 +1,184 @@
+# ==============================================================================
+# Aether Studio — .gitignore
+# ==============================================================================
+# Covers: Node.js, pnpm, Next.js, TypeScript, Turborepo, Rust, WASM,
+#         Tauri (future desktop), IDEs, OS files, and project-specific artifacts.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Dependencies
+# ------------------------------------------------------------------------------
+node_modules/
+.pnp
+.pnp.js
+.pnp.tssdk/
+
+# Lockfiles — pnpm-lock.yaml is authoritative; ignore others
+bun.lock
+yarn.lock
+package-lock.json
+
+# ------------------------------------------------------------------------------
+# Build outputs
+# ------------------------------------------------------------------------------
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Turborepo
+.turbo/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel
+.vercel
+
+# ------------------------------------------------------------------------------
+# Rust / WASM (future engine core)
+# ------------------------------------------------------------------------------
+target/
+**/*.rs.bk
+Cargo.lock
+# Note: Cargo.lock IS committed for binary crates, but gitignored for library crates.
+# Since we'll have both, we'll handle this per-crate. Default: ignore, override in binary crates.
+
+# wasm-pack output
+pkg/
+wasm-pack.log
+
+# ------------------------------------------------------------------------------
+# Tauri (future desktop app)
+# ------------------------------------------------------------------------------
+src-tauri/target/
+src-tauri/gen/
+src-tauri/WixTools/
+
+# ------------------------------------------------------------------------------
+# Testing
+# ------------------------------------------------------------------------------
+coverage/
+.nyc_output/
+*.lcov
+.pytest_cache/
+playwright-report/
+test-results/
+junit.xml
+
+# ------------------------------------------------------------------------------
+# Environment & secrets
+# ------------------------------------------------------------------------------
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+*.pem
+*.key
+*.cert
+secrets/
+
+# ------------------------------------------------------------------------------
+# Logs
+# ------------------------------------------------------------------------------
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+# ------------------------------------------------------------------------------
+# Editor / IDE
+# ------------------------------------------------------------------------------
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# ------------------------------------------------------------------------------
+# OS files
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ------------------------------------------------------------------------------
+# Caches
+# ------------------------------------------------------------------------------
+.cache/
+.eslintcache
+.stylelintcache
+.parcel-cache/
+.fusebox/
+.cache/
+.rpt2_cache/
+
+# ------------------------------------------------------------------------------
+# Project-specific: Aether Studio
+# ------------------------------------------------------------------------------
+
+# Local project files (created by editor at runtime)
+.aether/
+*.aether.local
+
+# Generated thumbnails & asset cache (regenerated from sources)
+.aether-cache/
+
+# User-specific workspace overrides
+workspace.local.json
+
+# Performance profiles & traces
+*.cpuprofile
+*.heapprofile
+*.trace
+
+# Tauri build artifacts
+*.app
+*.dmg
+*.exe
+*.msi
+*.AppImage
+*.deb
+*.rpm
+
+# ------------------------------------------------------------------------------
+# Internal tooling (NOT part of project source)
+# ------------------------------------------------------------------------------
+skills/
+upload/
+concept*_analysis.json
+
+# Debug scripts (regenerated during development, not source)
+scripts/
+
+# Generated screenshots (regenerated during verification, not source)
+download/screenshots/
+
+# ------------------------------------------------------------------------------
+# Database files (local dev only)
+# ------------------------------------------------------------------------------
+db/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
